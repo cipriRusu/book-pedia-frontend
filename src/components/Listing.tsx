@@ -2,21 +2,16 @@ import { useEffect, useState } from "react";
 import type { IArticle, ITag } from "../interfaces/IFrontPage";
 import { useSearchParams } from "react-router";
 import { LISTING_API_CALL, TAGS_API_CALL } from "../utils/LinkBuilder";
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "../../components/ui/accordion";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "../../components/ui/card";
+import Filter from "./Filter";
 
 const Listing = () => {
     //TODO: Develop listing page further
-    let [articles, setArticles] = useState<IArticle[] | null>();
+    let [articles, setArticles] = useState<IArticle[]>();
     //TODO: Implement tag handling in params
-    let [_tags, setTags] = useState<ITag[] | null>();
+    let [tags, setTags] = useState<ITag[]>();
 
-    const [searchParams, _setSearchParams] = useSearchParams();
+    const [searchParams, setSearchParams] = useSearchParams('');
 
     useEffect(() => {
         const fetchTags = async () => {
@@ -26,7 +21,7 @@ const Listing = () => {
 
         fetchTags();
         return () => {
-            setTags(null);
+            setTags([]);
         }
     }, [])
 
@@ -38,18 +33,12 @@ const Listing = () => {
 
         fetchListings();
         return () => {
-            setArticles(null);
+            setArticles([]);
         }
     }, [searchParams])
 
     return <div className="mx-auto max-w-6xl px-4 py-5">
-        <Accordion className="px-4 pb-5" type="multiple">
-            <AccordionItem value="item-1">
-                <AccordionTrigger>Article Filters</AccordionTrigger>
-                <AccordionContent>
-                </AccordionContent>
-            </AccordionItem>
-        </Accordion>
+        <Filter tags={tags || []} setSearchParams={setSearchParams} />
         {articles?.map((article: IArticle, index: number) => {
             return <Card key={index} className="flex mb-16">
                 <CardHeader>
