@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
-import type { IArticle, ITag } from "../interfaces/IFrontPage";
-import { useSearchParams } from "react-router";
+import type { IArticle, ITag } from "../interfaces/ICommonInterfaces";
+import { useNavigate, useSearchParams } from "react-router";
 import { LISTING_API_CALL, TAGS_API_CALL } from "../utils/LinkBuilder";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "../../components/ui/card";
 import Filter from "./Filter";
 
 const Listing = () => {
-    //TODO: Develop listing page further
-    let [articles, setArticles] = useState<IArticle[]>();
-    //TODO: Implement tag handling in params
-    let [tags, setTags] = useState<ITag[]>();
+    let [articles, setArticles] = useState<IArticle[]>([]);
+    let [tags, setTags] = useState<ITag[]>([]);
+    let navigate = useNavigate();
 
     const [searchParams, setSearchParams] = useSearchParams('');
 
@@ -38,9 +37,11 @@ const Listing = () => {
     }, [searchParams])
 
     return <div className="mx-auto max-w-6xl px-4 py-5">
-        <Filter tags={tags || []} setSearchParams={setSearchParams} />
+        <Filter tags={tags} setSearchParams={setSearchParams} />
         {articles?.map((article: IArticle, index: number) => {
-            return <Card key={index} className="flex mb-16">
+            return <Card key={index} className="flex mb-16 cursor-pointer" onClick={() => {
+                navigate(`../article/${article.primary_key}`, { relative: "path" })
+            }}>
                 <CardHeader>
                     <CardTitle><h1>{article.title}</h1></CardTitle>
                     <CardDescription>{article.description}</CardDescription>
