@@ -1,8 +1,8 @@
 export interface IFrontPage {
-    "topHeader": string;
-    "header": string;
-    "frontPageBody": string;
-    "cards": IFrontPageCard[];
+    topHeader: string;
+    header: string;
+    frontPageBody: string;
+    cards: IFrontPageCard[];
 }
 
 export interface IFrontPageCard {
