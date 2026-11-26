@@ -1,5 +1,5 @@
 import React from "react";
-import type { ITag } from "../interfaces/IFrontPage";
+import type { ITag } from "../interfaces/ICommonInterfaces";
 import {
     Combobox,
     ComboboxChip,
@@ -14,7 +14,7 @@ import {
 } from "../../components/ui/combobox";
 
 interface IFilterParams {
-    tags: ITag[] | null;
+    tags: ITag[];
     setSearchParams: any
 }
 

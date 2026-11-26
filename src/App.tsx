@@ -6,7 +6,7 @@ import CustomCard from "./components/CustomCard";
 import { Spinner } from "../components/ui/spinner";
 import { useEffect, useState } from "react";
 import { FRONTPAGE_API_CALL } from "./utils/LinkBuilder";
-import type { IFrontPage, IFrontPageCard } from "./interfaces/IFrontPage";
+import type { IFrontPage, IFrontPageCard } from "./interfaces/ICommonInterfaces";
 import Article from "./components/Article";
 import Listing from "./components/Listing";
 

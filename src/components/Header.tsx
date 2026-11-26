@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { IFrontPage } from "../interfaces/IFrontPage";
+import type { IFrontPage } from "../interfaces/ICommonInterfaces";
 
 type IHeaderProps = IFrontPage & {
     isLoading: boolean

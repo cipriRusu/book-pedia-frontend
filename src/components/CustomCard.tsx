@@ -1,5 +1,5 @@
 import { Card, CardContent, CardFooter, CardHeader } from "../../components/ui/card";
-import type { IFrontPageCard } from "../interfaces/IFrontPage";
+import type { IFrontPageCard } from "../interfaces/ICommonInterfaces";
 import { useNavigate } from "react-router"
 
 const CustomCard = ({ primary_key, title, content, footer }: IFrontPageCard) => {

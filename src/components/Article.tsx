@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import type { IArticle } from "../interfaces/IFrontPage";
+import type { IArticle } from "../interfaces/ICommonInterfaces";
 import { ARTICLE_API_CALL } from "../utils/LinkBuilder";
 
 const Article = () => {
