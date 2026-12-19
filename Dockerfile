@@ -9,7 +9,7 @@ RUN npm ci
 
 COPY . /app/
 
-ENV VITE_API_ADDRESS="http://localhost"
+ENV VITE_API_ADDRESS="http://172.17.0.2"
 ENV VITE_API_PORT=3001
 ENV VITE_FRONTPAGE_ROUTE="frontpage"
 ENV VITE_ARTICLE_ROUTE="article"
