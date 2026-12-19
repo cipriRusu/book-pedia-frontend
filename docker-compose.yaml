@@ -1,0 +1,18 @@
+services:
+  api:
+    container_name: api
+    image: 'csur/bpedia-be:test'
+    networks:
+      - general
+
+  web:
+    container_name: frontend
+    ports:
+      - 80:80
+    image: 'csur/bpedia-fe:test'
+    networks:
+      - general
+
+networks:
+  general:
+    name: "general-network"

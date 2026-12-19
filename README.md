@@ -19,6 +19,14 @@ npm install
 npm run preview
 ```
 
+UPDATE: Given the project is now dockerized, it can be run using docker compose
+
+```bash
+docker compose up -d
+```
+
+Which runs at http://localhost:80
+
 - [x] Setup basic scaffold
 - [x] Extract .env variables
 - [x] Create backend/API connection
